@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.6/axios.min.js"></script>
+</head>
+
+<body>
+  <div>
+    <input id="a">a</input>
+    <input id="b">b</input>
+    <button onclick="sendRequest()">Post</button>
+  </div>
+  <script>
+    const ans=0;
+    async function sendRequest() {
+      const a = document.getElementById("a").value;
+      const b = document.getElementById("b").value;
+      const res = await axios.post("http://localhost:3001/sum",{
+        a : a,
+        b : b
+      });
+      console.log(res.data);
+      ans = res.data.ans;
+    }
+  </script>
+</body>
+
+</html>

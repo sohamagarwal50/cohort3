@@ -1,0 +1,47 @@
+<body>
+  <input type="text"></input>
+  <button onclick="addTodo()">Add todo!</button>
+  <div id="par"></div>
+  <script>
+    let todos = [];
+    function addTodo() {
+      todos.push({
+        title: document.querySelector("input").value, id :0
+      })
+      render();
+    }
+
+    function deleteTodo(ii) {
+        for(let i=0;i<todos.length;i++){
+            if(todos[i].id==ii){
+                todos.splice(i,1);
+            }
+        }
+        for(let i=0;i<todos/length;i++){
+          todos[i].id = i+1;
+        }
+        render();
+    }
+    function createTodo(todo){
+        const div = document.createElement("div");
+        div.setAttribute("style","display:flex;")
+        const h1 = document.createElement("h4");
+        h1.innerHTML = todo.id + ". " + todo.title;
+        const button = document.createElement("button");
+        button.innerHTML = "Delete";
+        button.setAttribute("id",""+todo.id);
+        button.setAttribute("onclick","deleteTodo("+todo.id+")");
+        div.appendChild(h1);
+        div.appendChild(button);
+        return div;
+    }
+    function render() {
+      const par=document.getElementById("par");
+      par.innerHTML="";
+      for(let i=0;i<todos.length;i++){
+        todos[i].id = i+1;
+        par.appendChild(createTodo(todos[i]));
+      }
+    }
+  </script>
+</body>

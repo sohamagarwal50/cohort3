@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	  <meta charset="utf-8">
+	  <meta name="viewport" content="width=device-width">
+	  <title>replit</title>
+	  <link href="style.css" rel="stylesheet" type="text/css" />
+	</head>
+	
+	<body id="todos">
+	  <h1>Todo list</h1>
+	  <div>
+	    <input id="inp" type="text"></input>
+	    <button onclick="toadd()">Add Todo</button>
+	  </div>
+	  <script>
+        function todelete(index){
+            let element = document.getElementById("todo-"+index);
+            let par = element.parentNode;
+            par.removeChild(element);
+            ci--;
+        };
+        let ci = 0;
+        function toadd(){
+            const intext = document.getElementById("inp");
+            const newtag = document.createElement("div");
+            const heading = document.createElement("h4");
+            newtag.setAttribute("id","todo-"+ci);
+            heading.innerHTML = (ci+1) + ". " + intext.value;
+            const button = document.createElement("button");
+            button.textContent = "delete";
+            button.setAttribute("onclick","todelete("+ci+")");
+            newtag.setAttribute("style","display: flex;justify-content: flex-start;gap: 10px;");
+            newtag.appendChild(heading);
+            newtag.appendChild(button);
+            const par = document.getElementById("todos");
+            par.appendChild(newtag);
+            ci++;
+        }
+      </script>
+	</body>
+</html>
